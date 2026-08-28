@@ -1,0 +1,365 @@
+{
+  "name": "foundation_search_schema",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Offizieller Name der Stiftung"
+      },
+      "summaryShort": {
+        "type": "string",
+        "description": "Kurze Zusammenfassung der Stiftung, damit man sich schnell einen Überblick verschaffen kann. Maximal 50 Worte"
+      },
+      "summaryLong": {
+        "type": "string",
+        "description": "Was sind die Hauptziele der Stiftung? Welche Mission verfolgt sie? Ausführliche Zusammenfassung der Stiftung, damit man sich schnell einen Überblick verschaffen kann. Absatz mit circa 100 Worten."
+      },
+      "targetGroupKeywords": {
+        "type": "array",
+        "description": "Liste der wichtigsten Themen der Stiftung. Die Liste kann bis zu 3 Elemente enthalten.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Kinder/Benachteiligte",
+            "Jugendliche",
+            "Familien",
+            "Alleinerziehende",
+            "Senioren",
+            "Menschen mit Behinderung",
+            "Geflüchtete/Migranten",
+            "Wohnungslose",
+            "Suchtkranke",
+            "Psychisch Erkrankte",
+            "Demenzkranke",
+            "Schwerkranke Kinder",
+            "LSBTIQ*",
+            "Frauenförderung",
+            "Armut",
+            "Inklusion",
+            "Ehrenamtliche",
+            "Tierschutzengagierte",
+            "Sportbegeisterte",
+            "Kulturinteressierte",
+            "Bildungsbenachteiligte",
+            "Politische Bildung",
+            "Berufliche Weiterbildung",
+            "Katastrophenbetroffene",
+            "Internationale Hilfeempfänger",
+            "Menschenrechtsaktivisten",
+            "Traumatisierte",
+            "HIV-Positive",
+            "Menschen mit Autismus",
+            "Hospiz-/Palliativbedürftige",
+            "Gemeinwesenarbeiter",
+            "Mütter in Not",
+            "Kirchlich Engagierte",
+            "Nachwuchswissenschaftler",
+            "Museums- und Kulturförderung",
+            "Pflegekräfte und -bedürftige",
+            "Studierende/Stipendiaten",
+            "Straßenkinder",
+            "Kinderarbeitsbetroffene",
+            "Landwirte"
+          ]
+        }
+      },
+      "targetGroupShort": {
+        "type": "string",
+        "description": "Knappe Beschreibung der Begünstigten, Zielgruppe der Förderungen (z.B. Altersgruppen, soziale Schichten, Stichworte). Circa 10 Worte. Wenn nicht klar ist wer die Zielgruppe ist, dann schreibe 'Unbekannt'."
+      },
+      "targetGroupLong": {
+        "type": "string",
+        "description": "Ausführliche Beschreibung der Begünstigten, Zielgruppe der Förderungen (z.B. Altersgruppen, soziale Schichten). An welche Zielgruppen richtet sich die Stiftung? An welche Zielgruppen richten sich die Projekte? Wer sind die Begünstigten?"
+      },
+      "topicsKeywords": {
+        "type": "array",
+        "description": "Liste der wichtigsten Themen der Stiftung. Die Liste kann bis zu 6 Elemente enthalten.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Studienstipendien",
+            "Naturschutz",
+            "Schutzmaßnahmen",
+            "Jugend",
+            "Wirtschaft",
+            "Familien",
+            "Technik",
+            "Wissenschaft",
+            "Medizin",
+            "Förderung",
+            "Energie",
+            "Projekte",
+            "Kunst",
+            "Seniorenpflege",
+            "Kultur",
+            "Behinderte Menschen",
+            "Landschaft",
+            "Lebenshilfe",
+            "Regional",
+            "Lokal",
+            "Bundesweit",
+            "Geschichte",
+            "Ehrenamt",
+            "Hilfe für Kinder",
+            "Veranstaltungen",
+            "Persönlichkeiten",
+            "Veteranen",
+            "Geflüchtete",
+            "Migranten",
+            "Kinderhaus",
+            "Frauenhaus",
+            "Spenden",
+            "Forschung",
+            "Menschenrecht",
+            "Sport",
+            "Arbeit",
+            "Sozial",
+            "Veränderung",
+            "Museum",
+            "Internationale Zusammenarbeit",
+            "Tiere",
+            "Wald",
+            "Frauen",
+            "Erkrankungen",
+            "Unterstützung",
+            "Hilfe in Not",
+            "Schule",
+            "Musik",
+            "Bildung",
+            "Verkehr",
+            "Gemeinschaft",
+            "Gemeinnützig",
+            "Genossenschaftlich",
+            "Wohnen",
+            "Religion",
+            "Therapie",
+            "Soziale Einrichtungen",
+            "Digitalisierung",
+            "Globaler Süden",
+            "Entwicklungszusammenarbeit"
+          ]
+        }
+      },
+      "topicsShort": {
+        "type": "string",
+        "description": "Kurze Beschreibung der zentralen Themen der Stiftung. Was sind die Schwerpunkte der Stiftung? Circa 10 Worte."
+      },
+      "topicsLong": {
+        "type": "string",
+        "description": "Ausführliche Beschreibung der Themen der Stiftung. Was sind die Schwerpunkte der Stiftung?"
+      },
+      "realization": {
+        "type": "array",
+        "description": "Man unterscheidet zwei Arten der Verwirklichung: `Fördernde` Stiftungen vergeben ihre Mittel auf Antrag an Dritte, z.B. mildtätige Zuwendungen oder Fördermittel. `Operativ` arbeitet eine Stiftung nur dann, wenn sie ihren Satzungszweck regelmäßig durch Eigenprojekte erfüllt, z.B. indem sie ein Krankenhaus betreibt. Insbesondere größere Stiftungen sind häufig sowohl `operativ` als auch `fördernd` tätig. Behandle diese Eigenschaft konservativ: Wenn unsicher oder nicht bekannt ist was die Verwirklichung ist, dann schreibe 'Unbekannt'",
+        "items": {
+          "type": "string",
+          "enum": ["Operativ", "Fördernd", "Unbekannt"]
+        }
+      },
+      "applicationPossible": {
+        "type": "string",
+        "description": "Viele Stiftungen nehmen aufgrund ihrer Satzung keine Anträge auf Förderung an, z.B. nur operativ tätige Stiftungen oder solche, die feste Empfänger für die Mittelvergabe festgelegt haben. Behandle diese Eigenschaft konservativ: wenn es unsicher ist, oder es nicht bekannt ist was die Antragsmöglichkeit ist, dann schreibe 'Unbekannt'",
+        "enum": [
+          "Anträge können eingereicht werden",
+          "Keine Antragsmöglichkeit",
+          "Unbekannt"
+        ]
+      },
+      "contactAndApplicationPossibilities": {
+        "type": "string",
+        "description": "Ansprechpartner und Antragsmöglichkeiten. Gibt es die Möglichkeit sich auf eine Förderung bei dieser Stiftung zu bewerben? Wenn ja, wie soll man vorgehen, um Kontakt aufzunehmen? Behandle diese Information konservativ: wenn es unsicher ist, oder es nicht bekannt ist was die Antragsmöglichkeit ist, dann beschreibe das kurz für den Leser dieses Steckbriefs."
+      },
+      "geographicalRestrictionsKeywords": {
+        "type": "array",
+        "description": "Hat die Stiftung eine geografische oder lokale Einschränkung in ihrem Wirken? Werden z. B. nur lokale Projekte gefördert oder ist das Wirken überregional ausgerichtet? Behandle diese Eigenschaft konservativ: Wenn unsicher oder nicht bekannt ist was die geografische Ausrichtung ist, dann schreibe 'Unbekannt'",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Fördert in Region Mitteldeutschland",
+            "Fördert in Region Norddeutschland",
+            "Fördert in Region Süddeutschland",
+            "Fördert in Region Ostdeutschland",
+            "Fördert in Region Westdeutschland",
+            "Fördert lokales, regionales Umfeld in Deutschland (Stadt, Gemeinde, lokale Region)",
+            "Fördert in Bundesland in Deutschland",
+            "Fördert überregionale, bundesweite, deutschlandweite Projekte",
+            "Fördert internationale Projekte",
+            "Fördert internationale Projekte im globalen Süden",
+            "Unbekannt"
+          ]
+        }
+      },
+      "geographicalRestrictionsLong": {
+        "type": "string",
+        "description": "In welchen geografischen Regionen oder Ländern ist die Stiftung aktiv? Gibt es spezifische Fördergebiete? Beschreibe ausführlich, was aus den Quellen über die geografische Ausrichtung der Stiftung ermittelt werden kann. Werden zB nur lokale Projekte gefördert? Wie eng ist die Stiftung geografisch geprägt? Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "city": {
+        "type": "string",
+        "description": "Ort des Stiftungssitzes. Wenn der Ort nicht bekannt ist, dann schreibe 'Unbekannt'"
+      },
+      "zipCode": {
+        "type": "integer",
+        "description": "Postleitzahl der Stiftung. Wenn es mehrere PLZ gibt, dann die PLZ des Stiftungssitzes. Wenn die PLZ nicht bekannt ist, dann schreibe 0"
+      },
+      "projectsShort": {
+        "type": "string",
+        "description": "Kurze Zusammenfassung und Beschreibung der Art von Projekten, die durch die Stiftung gefördert werden. Die Zusammenfassung sollte maximal 50 Worte lang sein. Wenn keine Projekte gefördert werden, dann schreibe 'Keine Projekte'. Wenn nicht klar ist, ob und welche Projekte gefördert werden, dann schreibe 'Unbekannt'"
+      },
+      "projectsLong": {
+        "type": "string",
+        "description": "Ausführliche Beschreibung der Art von Projekten, die durch die Stiftung gefördert werden. Welche Projekte hat die Stiftung bereits unterstützt oder gefördert? Welche Arten von Projekten sind aktuell im Fokus? Gibt es Leuchtturmprojekte (Beschreibung, Laufzeit, Finanzvolumen)? Beschreibe ausführlich alle Projekte an der die Stiftung beteiligt ist. Falls es aus den Dokumenten hervorgeht beschreibe auch, wie die Stiftung die Projekte betreut, ob die Stiftung mit finanziellen Mitteln fördert oder ob die Stiftung die Projekte selbst führt, also operativ tätig ist. Gibt es Kooperationspartner für die Projekte? (Unternehmen, Kommunen, NGOs)?"
+      },
+      "purpose": {
+        "type": "string",
+        "description": "Satzungsgemäße Zwecke. Falls bekannt: Die satzungsgemäßen Zwecke der Stiftung möglichst im Originaltext."
+      },
+      "contact": {
+        "type": "object",
+        "properties": {
+          "postalAddress": {
+            "type": "string",
+            "description": "Postanschrift. Setze diese Kontaktinformationen als Text-Block, damit es auf einer Website als UI-Element gerendert werden kann. Verwende dazu Newline-Characters."
+          },
+          "contactAddress": {
+            "type": "string",
+            "description": "Kontaktinformationen. Wie kann ein Interessierter diese Stiftung erreichen? Setze diese Kontaktinformationen als Text-Block, damit es auf einer Website als UI-Element gerendert werden kann. Verwende dazu Newline-Characters. Relevante Kontaktinformationen sind z.B. Strasse, PLZ, Ort, Ansprechpartner, Telefonnummer. Keine Website, keine URL, keine Email. Wenn außer der Postanschrift keine Kontaktinformationen verfügbar sind, dann schreibe 'Unbekannt'"
+          },
+          "email": {
+            "type": "string",
+            "description": "Allgemeine Kontakt E-Mail (falls bekannt)."
+          },
+          "website": {
+            "type": "string",
+            "description": "URI der offiziellen Website der Stiftung (falls bekannt)."
+          }
+        },
+        "required": ["postalAddress", "contactAddress", "email", "website"],
+        "additionalProperties": false
+      },
+      "history": {
+        "type": "string",
+        "description": "Historische Entwicklung der Stiftung. Gründungsjahr, Gründungskontext und Motivation. Namensherkunft und symbolische Bedeutung. Meilensteine (Satzungsänderungen, Fusionen etc.). Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "legalStatusAndGovernance": {
+        "type": "string",
+        "description": "Rechtsstatus und Governance. Rechtsform der Stiftung, Organisationsstruktur (Vorstand, Kuratorium, Fachbeiräte etc.), Mitarbeiterstruktur. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "financingAndAssets": {
+        "type": "string",
+        "description": "Finanzierung und Vermögen. Einnahmequellen (Stiftungskapital, Erträge etc.), Jahresbudget (Aufteilung Verwaltung/Projektförderung), Vermögenswerte (Immobilien, Kunstsammlungen, Beteiligungen), Gemeinnützigkeitsstatus. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "publicationsAndKnowledgeTransfer": {
+        "type": "string",
+        "description": "Publikationen und Wissenstransfer. Jahresberichte, Fachzeitschriften, Policy-Papiere etc. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "membershipAndNetworks": {
+        "type": "string",
+        "description": "Mitgliedschaften und Netzwerke. Verbandsmitgliedschaften, regionale Netzwerke, internationale Partnerschaften. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "certificationsAndAwards": {
+        "type": "string",
+        "description": "Zertifizierungen und Auszeichnungen. Gütesiegel, Transparenzpreise, Spendenzertifikate, weitere Preise. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "currentFocusAndStrategy": {
+        "type": "string",
+        "description": "Aktuelle Schwerpunkte und Strategie. Innovationsbereiche und Zukunftsprogramme. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "controversiesAndCriticism": {
+        "type": "string",
+        "description": "Kontroversen und Kritik. Öffentliche Debatten, interne Herausforderungen etc. Ist keine Information verfügbar, dann schreibe 'Unbekannt'"
+      },
+      "additionalInformation": {
+        "type": "string",
+        "description": "Zusätzliche Informationen. Weitere relevante Angaben zur Stiftung, die im Steckbrief noch nicht erfasst wurden. Gibt es keine weiteren Informationen, dann schreibe 'Unbekannt'"
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URI der Quelle"
+            },
+            "title": {
+              "type": "string",
+              "description": "Title der Quelle"
+            }
+          },
+          "required": ["url", "title"],
+          "additionalProperties": false
+        },
+        "description": "Quellen. URL und Titel / kurze Beschreibung der Quellen, die für diesen Steckbrief verwendet wurden."
+      },
+      "speculative": {
+        "type": "object",
+        "properties": {
+          "professionalism": {
+            "type": "integer",
+            "description": "Wie professionellisiert ist die Stiftung? Auf einer Skala von 1 (von Laien oder Nichtexperten betrieben) bis 10 (große Organisation mit erfahrenen Mitarbeitern und etablierten Prozessen)."
+          },
+          "relativeSize": {
+            "type": "integer",
+            "description": "Wie groß ist die Stiftung im Vergleich zu anderen Stiftungen in Deutschland? Berücksichtige Aspekte wie das Stiftungsvermögen, die Anzahl der Mitarbeiter und die Organisationsstruktur. Bewerte auf einer Skala von 1 (klein) bis 10 (groß)."
+          },
+          "shadyness": {
+            "type": "integer",
+            "description": "Privatnützige Stiftungen – besonders in Kombination mit Auslandsstrukturen – werden teilweise zur Steueroptimierung oder sogar -vermeidung eingesetzt. Wie verdächtig ist die Stiftung? Auf einer Skala von 1 (sicher) bis 10 (verdächtig)."
+          },
+          "technologicalSavviness": {
+            "type": "integer",
+            "description": "Wie technologisch modern ist die Stiftung? Berücksichtige hier z.B. den Webauftritt, Medienpräsenz, Organisationsstruktur und Altersstruktur und Themen der Stiftung. Auf einer Skala von 1 (altmodisch und konversativ) bis 10 (aufgeschlossen für moderne technologien)."
+          },
+          "publicVisibility": {
+            "type": "integer",
+            "description": "Wie sichtbar ist die Stiftung für die Öffentlichkeit? Berücksichtige hier z.B. den Webauftritt, Medienpräsenz und digitale Kommunikation. Auf einer Skala von 1 (nicht sichtbar) bis 10 (äußerst sichtbar)."
+          }
+        },
+        "required": [
+          "professionalism",
+          "relativeSize",
+          "shadyness",
+          "technologicalSavviness",
+          "publicVisibility"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "name",
+      "summaryShort",
+      "summaryLong",
+      "targetGroupKeywords",
+      "targetGroupShort",
+      "targetGroupLong",
+      "topicsKeywords",
+      "topicsShort",
+      "topicsLong",
+      "realization",
+      "applicationPossible",
+      "contactAndApplicationPossibilities",
+      "geographicalRestrictionsKeywords",
+      "geographicalRestrictionsLong",
+      "city",
+      "zipCode",
+      "projectsShort",
+      "projectsLong",
+      "purpose",
+      "contact",
+      "history",
+      "legalStatusAndGovernance",
+      "financingAndAssets",
+      "publicationsAndKnowledgeTransfer",
+      "membershipAndNetworks",
+      "certificationsAndAwards",
+      "currentFocusAndStrategy",
+      "controversiesAndCriticism",
+      "additionalInformation",
+      "sources",
+      "speculative"
+    ],
+    "additionalProperties": false
+  }
+}

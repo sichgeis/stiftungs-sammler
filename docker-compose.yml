@@ -1,0 +1,32 @@
+services:
+  searxng:
+    image: searxng/searxng:2025.8.11-4ed9d96d
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./searxng:/etc/searxng
+    environment:
+      - INSTANCE_NAME=stiftungs-sammler-searxng
+      - BASE_URL=http://localhost:8081/
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-replace-with-a-random-local-secret}
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true 
+
+  mongodb:
+    image: mongo:8.0.12
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongodb/mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME:-stiftungs-sammler}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD:-stiftungs-sammler-local-only}
+    restart: unless-stopped

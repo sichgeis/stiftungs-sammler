@@ -1,0 +1,328 @@
+{
+  "name": "foundation_schema",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "identificationData": {
+        "type": "object",
+        "description": "Identifikationsdaten der Stiftung.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name (falls bekannt inkl. Rechtsform)"
+          },
+          "summaryShort": {
+            "type": "string",
+            "description": "Zusammenfassung der Stiftung, damit man sich schnell einen Überblick verschaffen kann. Circa 50-100 Worte"
+          },
+          "summaryLong": {
+            "type": "string",
+            "description": "Zusammenfassung der Stiftung, damit man sich schnell einen Überblick verschaffen kann. Circa 200 Worte"
+          },
+          "targetGroup": {
+            "type": "string",
+            "description": "Begünstigte, Zielgruppe der Förderungen (Altersgruppen, soziale Schichten). Kurzer Absatz 50-200 Worte. Wenn nicht klar ist wer die Zielgruppe ist, dann schreibe 'Unbekannt'."
+          },
+          "focusAreas": {
+            "type": "string",
+            "description": "Ausführliche Themen der Stiftung. Was sind die Schwerpunkte der Stiftung? Kurzer Absatz 50-200 Worte. Wenn nicht klar ist was die Schwerpunkte der Stiftung sind, dann schreibe 'Unbekannt'."
+          },
+          "fundedProjects": {
+            "type": "string",
+            "description": "Ausführliche Zusammenfassung und Beschreibung der Art von Projekten, die durch die Stiftung gefördert werden. Die Zusammenfassung sollte etwa 50-200 Worte lang sein. Wenn keine Projekte gefördert werden, dann schreibe 'Keine Projekte'. Wenn nicht klar ist, ob und welche Projekte gefördert werden, dann schreibe 'Unbekannt'"
+          },
+          "foundingYear": {
+            "type": "string",
+            "description": "Gründungsjahr"
+          },
+          "keywords": {
+            "type": "array",
+            "description": "Liste der Themen der Stiftung",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Studienstipendien",
+                "Naturschutz",
+                "Schutzmaßnahmen",
+                "Jugend",
+                "Wirtschaft",
+                "Familien",
+                "Technik",
+                "Wissenschaft",
+                "Medizin",
+                "Förderung",
+                "Energie",
+                "Projekte",
+                "Kunst",
+                "Seniorenpflege",
+                "Kultur",
+                "Behinderte Menschen",
+                "Landschaft",
+                "Lebenshilfe",
+                "Regional",
+                "Lokal",
+                "Bundesweit",
+                "Geschichte",
+                "Ehrenamt",
+                "Hilfe für Kinder",
+                "Veranstaltungen",
+                "Persönlichkeiten",
+                "Veteranen",
+                "Geflüchtete",
+                "Migranten",
+                "Kinderhaus",
+                "Frauenhaus",
+                "Spenden",
+                "Forschung",
+                "Menschenrecht",
+                "Sport",
+                "Arbeit",
+                "Sozial",
+                "Veränderung",
+                "Museum",
+                "Internationale Zusammenarbeit",
+                "Tiere",
+                "Wald",
+                "Frauen",
+                "Erkrankungen",
+                "Unterstützung",
+                "Hilfe in Not",
+                "Schule",
+                "Musik",
+                "Bildung",
+                "Verkehr",
+                "Gemeinschaft",
+                "Gemeinnützig",
+                "Genossenschaftlich",
+                "Wohnen",
+                "Religion",
+                "Therapie",
+                "Soziale Einrichtungen",
+                "Digitalisierung",
+                "Globaler Süden",
+                "Entwicklungszusammenarbeit"
+              ]
+            }
+          },
+          "realization": {
+            "type": "array",
+            "description": "Man unterscheidet zwei Arten der Verwirklichung: Fördernde Stiftungen vergeben ihre Mittel auf Antrag an Dritte, z.B. mildtätige Zuwendungen oder Fördermittel. Operativ arbeitet eine Stiftung, wenn sie ihren Satzungszweck regelmäßig durch Eigenprojekte erfüllt und die Erträge aus dem Stiftungskapital nicht an Dritte weitergibt, z.B. indem sie ein Krankenhaus betreibt. Insbesondere größere Stiftungen sind häufig sowohl operativ als auch fördernd tätig. Stiftungen können ihre Fördertätigkeit auf bestimmte Personengruppen oder geografische bzw. zeitliche Räume einschränken.",
+            "items": {
+              "type": "string",
+              "enum": ["Operativ", "Fördernd", "Unbekannt"]
+            }
+          },
+          "applicationPossibility": {
+            "type": "string",
+            "description": "Viele Stiftungen nehmen aufgrund ihrer Satzung keine Anträge auf Förderung an. Dazu gehören meist die operativ tätigen Stiftungen oder jene, die Preise ausloben bzw. feste Empfänger (Destinatäre) für die Vergabe von Mitteln festgelegt haben. Eine Antragstellung an die so gekennzeichneten Stiftungen ist zwecklos, sie sind zu einer Beantwortung von Anfragen nicht verpflichtet.",
+            "enum": [
+              "Anträge können eingereicht werden",
+              "Keine Antragsmöglichkeit",
+              "Unbekannt"
+            ]
+          },
+          "geographicalRestrictions": {
+            "type": "array",
+            "description": "Hat die Stiftung eine geografische oder lokale einschränkung in ihrem Wirken? Werden zB nur lokale Projekte gefördert? Wie eng ist die Stiftung geografisch geprägt?",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Fördert in Region Mitteldeutschland",
+                "Fördert in Region Norddeutschland",
+                "Fördert in Region Süddeutschland",
+                "Fördert in Region Ostdeutschland",
+                "Fördert in Region Westdeutschland",
+                "Fördert internationale Projekte",
+                "Fördert internationale Projekte im globalen Süden",
+                "Fördert lokales, regionales Umfeld in Deutschland (Stadt, Gemeinde, lokale Region)",
+                "Fördert in Bundesland in Deutschland",
+                "Fördert überregionale, bundesweite, deutschlandweite Projekte",
+                "Unbekannt"
+              ]
+            }
+          },
+          "contact": {
+            "type": "object",
+            "description": "Kontaktinformationen.",
+            "properties": {
+              "city": {
+                "type": "string",
+                "description": "Dieses Feld lässt eine freie Texteingabe zu. Gesucht wird in Daten der Geschäftsadresse."
+              },
+              "address": {
+                "type": "string",
+                "description": "Anschrift der Stiftung."
+              },
+              "website": {
+                "type": "string",
+                "description": "Webseite der Stiftung."
+              },
+              "email": {
+                "type": "string",
+                "description": "Allgemeine Kontakt E-Mail."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Allgemeine Kontakt Telefonnummer."
+              },
+              "misc": {
+                "type": "string",
+                "description": "Sonstige Kontaktinformationen."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": ["name", "summary"],
+        "additionalProperties": false
+      },
+      "historicalDevelopment": {
+        "type": "object",
+        "description": "Historische Entwicklung der Stiftung.",
+        "properties": {
+          "foundingContext": {
+            "type": "string",
+            "description": "Gründungskontext: Motivation des Stifters, gesellschaftspolitische Rahmenbedingungen."
+          },
+          "nameOrigin": {
+            "type": "string",
+            "description": "Namensherkunft: Biografie der Namensgeber oder symbolische Bedeutung."
+          },
+          "milestones": {
+            "type": "array",
+            "description": "Meilensteine: Wesentliche Satzungsänderungen, Fusionen, Erweiterungen des Stiftungszwecks.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "legalStatusAndGovernance": {
+        "type": "object",
+        "description": "Rechtsstatus und Governance.",
+        "properties": {
+          "legalForm": {
+            "type": "string",
+            "description": "Rechtsform der Stiftung (z.B. Rechtsfähige Stiftung bürgerlichen Rechts, Treuhandstiftung, Kirchliche Stiftung, Öffentlich-rechtliche Stiftung)."
+          },
+          "organizationalStructure": {
+            "type": "string",
+            "description": "Organisationsstruktur der Stiftung. z.B. Vorstand (Name, Amtszeit, Kompetenzen), Kuratorium/Aufsichtsrat (Zusammensetzung, Berufsgruppen), Fachbeiräte."
+          },
+          "staffStructure": {
+            "type": "string",
+            "description": "Mitarbeiterstruktur: Anzahl Hauptamtliche/Ehrenamtliche, Regionalbüros."
+          }
+        },
+        "additionalProperties": false
+      },
+      "financingAndAssets": {
+        "type": "object",
+        "description": "Finanzierung und Vermögen.",
+        "properties": {
+          "revenueSources": {
+            "type": "string",
+            "description": "Einnahmequellen. z.B. Stiftungskapital (Anfangskapital, aktueller Wert), Zinserträge, Dividenden, Spenden, Zustiftungen, Drittmittel (EU, Bundesländer)"
+          },
+          "annualBudget": {
+            "type": "string",
+            "description": "Jahresbudget: Gesamtvolumen, Aufteilung in Verwaltung/Projektförderung."
+          },
+          "assets": {
+            "type": "string",
+            "description": "Vermögenswerte: Immobilien, Kunstsammlungen, Beteiligungen."
+          },
+          "charityStatus": {
+            "type": "string",
+            "description": "Gemeinnützigkeitsstatus: Aktuelle Freistellungsbescheide, Steuernummer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "foundationPurposeAndFields": {
+        "type": "object",
+        "description": "Stiftungszweck und Arbeitsfelder.",
+        "properties": {
+          "statutoryPurposes": {
+            "type": "string",
+            "description": "Satzungsgemäße Zwecke (nach Möglichkeit Wortlaut aus Gründungsdokumenten)."
+          },
+          "focusAreas": {
+            "type": "string",
+            "description": "Förderschwerpunkte: Themengebiete (z.B. Bildung, Umwelt, Kultur), Regionale/globale Ausrichtung."
+          },
+          "operationalActivities": {
+            "type": "string",
+            "description": "Operative Tätigkeiten: Eigene Projekte vs. reine Förderstiftung."
+          }
+        },
+        "additionalProperties": false
+      },
+      "projectsAndPrograms": {
+        "type": "object",
+        "description": "Projekte und Programme.",
+        "properties": {
+          "flagshipProjects": {
+            "type": "string",
+            "description": "Leuchtturmprojekte: Beschreibung, Laufzeit, Finanzvolumen."
+          },
+          "targetGroups": {
+            "type": "string",
+            "description": "Begünstigte, Zielgruppe der Förderungen (Altersgruppen, soziale Schichten)."
+          },
+          "cooperationPartners": {
+            "type": "string",
+            "description": "Kooperationspartner: Unternehmen, Kommunen, NGOs."
+          }
+        },
+        "additionalProperties": false
+      },
+      "publications": {
+        "type": "string",
+        "description": "Publikationen und Wissenstransfer. z.B.: Regelmäßige Veröffentlichungen: Jahresberichte, Fachzeitschriften, Policy-Papiere; Forschungsoutput: Studien, Datensätze, Toolkits; Veranstaltungen: Jahrestagungen, Workshops, Preisverleihungen."
+      },
+      "membershipsAndNetworks": {
+        "type": "string",
+        "description": "Mitgliedschaften und Netzwerke. z.B.: Verbandsmitgliedschaften: Bundesverband Deutscher Stiftungen, regionale Netzwerke; Internationale Partnerschaften: Mitgliedschaft in EU-Stiftungsdachverbänden, UN-Initiativen."
+      },
+      "certificationsAndAwards": {
+        "type": "string",
+        "description": "Zertifizierungen und Auszeichnungen. z.B.: Gütesiegel: Transparenzpreise, Spendenzertifikate (DZI, PHINEO); Preise: Verliehene/erhaltene Auszeichnungen (z.B. Kulturpreise)."
+      },
+      "currentPrioritiesAndStrategy": {
+        "type": "string",
+        "description": "Aktuelle Schwerpunkte und Strategie. z.B.: Innovationsbereiche: Digitale Transformation, Klimaresilienz; Zukunftsprogramme: Geplante Ausschreibungen, Förderschwerpunkte 2025-2030."
+      },
+      "controversiesAndCriticism": {
+        "type": "string",
+        "description": "Kontroversen und Kritik. z.B. Öffentliche Debatten: Mediale Rezeption zu Finanzpraktiken, politischer Einflussnahme; Interne Herausforderungen: Diversitätsdefizite, Nachfolgeregelungen."
+      },
+      "contactsAndApplication": {
+        "type": "string",
+        "description": "Ansprechpartner und Antragsmöglichkeiten. z.B. Förderanträge: Verfahren, Fristen, Maximalförderbeträge; Ansprechpartner: Name, Position, Kontakt für Presse/Kooperationen."
+      },
+      "additionalInformation": {
+        "type": "string",
+        "description": "Relevante Informationen über die Stiftung, die bisher nicht im Steckbrief erfasst ist."
+      },
+      "sources": {
+        "type": "array",
+        "description": "Quellen für diesen Steckbrief. Urls und kurze Beschreibungen der Quellen.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "required": ["identificationData", "sources"],
+    "additionalProperties": false
+  }
+}

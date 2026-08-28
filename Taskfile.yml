@@ -1,0 +1,257 @@
+version: "3"
+
+vars:
+  PYTHON_VERSION: "3.12"
+
+tasks:
+  docker:up:
+    desc: Start the Docker Compose stack
+    cmds:
+      - docker compose up -d
+
+  docker:down:
+    desc: Stop the Docker Compose stack
+    cmds:
+      - docker compose down
+
+  docker:logs:
+    desc: View Docker Compose logs
+    cmds:
+      - docker compose logs -f
+
+  create-venv:
+    desc: Create a new virtual environment using uv
+    cmds:
+      - uv venv
+
+  install:
+    desc: Install dependencies using uv
+    deps: [create-venv]
+    cmds:
+      - uv sync
+
+  run:
+    desc: Run the main script
+    deps: [install]
+    cmds:
+      - uv run main.py
+
+  clean:
+    desc: Clean up old JSON files from search and rerank results
+    cmds:
+      - uv run main.py clean
+
+  search-all:
+    desc: Run search with configurable parameters
+    cmds:
+      - uv run main.py search
+    env:
+      PYTHONPATH: .
+    silent: false
+
+  search:
+    desc: Search only for names that don't have existing results
+    cmds:
+      - uv run main.py search --missing-only
+    env:
+      PYTHONPATH: .
+    silent: false
+
+  rerank-all:
+    desc: Run rerank on all search results
+    cmds:
+      - uv run main.py rerank
+
+  rerank:
+    desc: Rerank only search results that don't have rerank results yet
+    cmds:
+      - uv run main.py rerank --missing-only
+    env:
+      PYTHONPATH: .
+    silent: false
+
+  extract-all:
+    desc: Extract text content from URLs using BeautifulSoup
+    cmds:
+      - uv run main.py extract
+    env:
+      PYTHONPATH: .
+    silent: false
+
+  extract:
+    desc: Extract text only from rerank results that don't have extraction results yet
+    cmds:
+      - uv run main.py extract --missing-only
+    env:
+      PYTHONPATH: .
+    silent: false
+
+  count-tokens:
+    desc: Count tokens in extracted text files
+    cmds:
+      - uv run main.py count-tokens
+    env:
+      PYTHONPATH: .
+
+  summarize-all:
+    desc: Generate fact sheets from all extracted content using OpenAI
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.BATCH_SIZE | default ""}}" != "" ]; then
+          uv run main.py summarize --batch-size {{.BATCH_SIZE}}
+        else
+          uv run main.py summarize
+        fi
+    env:
+      PYTHONPATH: .
+
+  summarize:
+    desc: Generate fact sheets only for foundations without existing summaries
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.BATCH_SIZE | default ""}}" != "" ]; then
+          uv run main.py summarize --missing-only --batch-size {{.BATCH_SIZE}}
+        else
+          uv run main.py summarize --missing-only
+        fi
+    env:
+      PYTHONPATH: .
+
+  transform-all:
+    desc: Transform all foundation data into semantic search data using OpenAI
+    deps: [install]
+    cmds:
+      - uv run main.py transform
+    env:
+      PYTHONPATH: .
+
+  transform:
+    desc: Transform only foundation data without existing search data
+    deps: [install]
+    cmds:
+      - uv run main.py transform --missing-only
+    env:
+      PYTHONPATH: .
+
+  compress-all:
+    desc: Generate project summaries from all extracted content using OpenAI
+    deps: [install]
+    cmds:
+      - uv run main.py compress
+    env:
+      PYTHONPATH: .
+
+  compress:
+    desc: Generate project summaries only for foundations without existing summaries
+    deps: [install]
+    cmds:
+      - uv run main.py compress --missing-only
+    env:
+      PYTHONPATH: .
+
+  batch-create:
+    desc: Create a new batch compression job (but don't submit it)
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.BATCH_SIZE | default ""}}" != "" ]; then
+          uv run main.py batch-create --batch-size {{.BATCH_SIZE}}
+        else
+          uv run main.py batch-create
+        fi
+    env:
+      PYTHONPATH: .
+
+  batch-submit:
+    desc: Submit a batch job to Azure OpenAI
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.BATCH_ID | default ""}}" != "" ]; then
+          if [ "{{.BATCH_SIZE | default ""}}" != "" ]; then
+            uv run main.py batch-submit {{.BATCH_ID}} --batch-size {{.BATCH_SIZE}}
+          else
+            uv run main.py batch-submit {{.BATCH_ID}}
+          fi
+        else
+          echo "Please provide a BATCH_ID parameter; this command submits a paid external job"
+          exit 1
+        fi
+    env:
+      PYTHONPATH: .
+
+  batch-status:
+    desc: Check the status of a batch job
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.BATCH_ID | default ""}}" != "" ]; then
+          uv run main.py batch-status {{.BATCH_ID}}
+        else
+          echo "Please provide a BATCH_ID parameter"
+          exit 1
+        fi
+    env:
+      PYTHONPATH: .
+
+  batch-status-all:
+    desc: Check the status of all batch jobs
+    deps: [install]
+    cmds:
+      - uv run main.py batch-status-all
+    env:
+      PYTHONPATH: .
+
+  batch-process:
+    desc: Process a completed batch job and save results to MongoDB
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.BATCH_ID | default ""}}" != "" ]; then
+          uv run main.py batch-process {{.BATCH_ID}}
+        else
+          echo "Please provide a BATCH_ID parameter"
+          exit 1
+        fi
+    env:
+      PYTHONPATH: .
+    silent: false
+
+  batch-process-all:
+    desc: Process all batch jobs that are ready for processing
+    deps: [install]
+    cmds:
+      - uv run main.py batch-process-all
+    env:
+      PYTHONPATH: .
+
+  read-names:
+    desc: Read foundation names from file into MongoDB
+    deps: [install]
+    cmds:
+      - |
+        if [ "{{.INPUT_FILE | default ""}}" != "" ]; then
+          uv run main.py read-names {{.INPUT_FILE}}
+        else
+          uv run main.py read-names examples/foundation_names.txt
+        fi
+    env:
+      PYTHONPATH: .
+
+  default:
+    desc: Install dependencies and run the script
+    cmds:
+      - task: run
+
+  all:
+    desc: Run the complete pipeline including fact sheet generation
+    cmds:
+      - task: search
+      - task: rerank
+      - task: extract
+      - task: count-tokens
+      - task: summarize
+      - task: compress
+      - task: transform
